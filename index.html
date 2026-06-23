@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>قراءة تعليمية دقيقة: عائلة ليلى</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght=700&family=Cairo:wght=700;900&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- المتغيرات اللونية (ألوان مبهجة للأطفال) --- */
+        :root {
+            --primary-color: #ff006e; /* فوشيا جذاب للزر الأساسي */
+            --secondary-color: #4CAF50; /* أخضر جميل للتشغيل */
+            --accent-color: #ff9800; /* برتقالي دافئ للحدود */
+            --repeat-color: #7c4dff; /* بنفسجي لزر التكرار */
+            --record-color: #e74c3c; /* أحمر للتسجيل */
+            --bright-red: #e63946; /* لون الخط الأحمر المبرز */
+            --bg-gradient-start: #e0f7fa; /* بداية التدرج الخلفي (أزرق فاتح) */
+            --bg-gradient-end: #ffffff;   /* نهاية التدرج الخلفي (أبيض) */
+        }
+
+        /* --- الإعدادات العامة للصفحة --- */
+        body {
+            margin: 0;
+            padding: 0;
+            direction: rtl; /* اتجاه النص من اليمين لليسار */
+            text-align: center;
+            font-family: 'Noto Naskh Arabic', serif; /* الخط الأساسي للنص القرائي */
+            font-weight: 700; /* تطبيق خط بولد عريض على كامل الصفحة */
+            background: linear-gradient(135deg, var(--bg-gradient-start) 0%, var(--bg-gradient-end) 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden; /* منع التمرير الأفقي تماماً */
+            position: relative;
+        }
+
+        /* --- زينة الألعاب والبالونات المحدثة والثابتة على الجوانب (تعمل على الهاتف والكمبيوتر) --- */
+        .side-decoration {
+            position: fixed;
+            top: 10px;
+            bottom: 120px; /* تترك مساحة لشريط التحكم السفلي */
+            width: clamp(35px, 8vw, 65px); /* حجم متجاوب ودقيق لعرض الأشرطة */
+            display: flex;
+            flex-direction: column;
+            justify-content: space-around;
+            align-items: center;
+            font-size: clamp(22px, 5vw, 36px); /* حجم الألعاب يصغر تدريجياً على الهاتف */
+            z-index: 0; /* خلف حاويات النص لعدم إعاقة النقر */
+            user-select: none;
+            pointer-events: none; /* لمنع أي تداخل مع اللمس */
+            background: rgba(255, 255, 255, 0.4); /* خلفية شريطية بيضاء خفيفة جداً تبرز الرموز */
+            border-radius: 50px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+        }
+
+        .side-right { right: clamp(4px, 1.5vw, 15px); }
+        .side-left { left: clamp(4px, 1.5vw, 15px); }
+
+        /* عناصر الزينة المتحركة */
+        .deco-item {
+            display: inline-block;
+            animation: floating 4s ease-in-out infinite;
+        }
+
+        /* جعل العناصر تتناوب في بداية الحركة لتبدو طبيعية */
+        .side-decoration div:nth-child(2n) .deco-item { animation-delay: 1s; }
+        .side-decoration div:nth-child(3n) .deco-item { animation-delay: 2s; }
+
+        /* حركة الطفو اللطيفة للأعلى والأسفل */
+        @keyframes floating {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-8px) rotate(4deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+
+        /* --- حاوية المحتوى الرئيسية المتجاوبة مع الأشرطة الجانبية الجديدة --- */
+        .content-wrapper {
+            flex: 1;
+            /* توفير مساحة أمان جانبية دقيقة ومحسوبة لمنع تداخل السطور مع الزينة */
+            width: calc(100% - clamp(90px, 18vw, 160px)); 
+            max-width: 850px; 
+            margin: 0 auto;
+            padding: 20px 0px 150px 0px; /* حشوة سفلية كافية لشريط التحكم */
+            position: relative;
+            z-index: 1; 
+        }
+
+        /* --- تصميم حاويات السطور (العنوان والفقرات) --- */
+        .line-box, .title-container {
+            display: flex;
+            align-items: center; /* محاذاة العناصر عمودياً */
+            gap: clamp(8px, 2vw, 15px); /* مسافة مرنة بين الأزرار والنص */
+            background: rgba(255, 255, 255, 0.95); /* خلفية بيضاء وواضحة */
+            padding: clamp(12px, 3vw, 20px);
+            border-radius: 25px; /* حواف دائرية محببة للأطفال */
+            box-shadow: 0 8px 20px rgba(0,0,0,0.04); /* ظل ناعم */
+            border: 4px dashed var(--accent-color); /* حدود منقطة برتقالية */
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1; 
+        }
+
+        /* تعديلات خاصة بحاوية العنوان لتكون في المنتصف */
+        .title-container {
+            border-color: var(--primary-color); 
+            justify-content: center; 
+        }
+
+        /* --- حاوية النص القرائي --- */
+        .text-container {
+            font-size: clamp(24px, 5.2vw, 44px); /* حجم خط مرن للموبايل والكمبيوتر */
+            line-height: 1.8; /* مسافة مريحة وسلسة بين الأسطر */
+            color: #2c3e50;
+            flex: 1; 
+            text-align: right; /* محاذاة النص لليمين داخل حاويته */
+            position: relative;
+            font-weight: 700; 
+        }
+
+        /* توسيط نص العنوان */
+        .title-container .text-container {
+            text-align: center; 
+            flex: 0 1 auto; 
+        }
+
+        /* --- تصميم أزرار التحكم في السطر --- */
+        .line-controls {
+            display: flex;
+            flex-direction: column; 
+            gap: 6px;
+            flex-shrink: 0; 
+            z-index: 2; 
+        }
+
+        /* تنسيق خاص للأزرار في العنوان لتدفق أفقي إذا لزم الأمر */
+        .title-container .line-controls {
+            flex-direction: row; 
+            margin-left: clamp(10px, 2vw, 20px); 
+        }
+
+        /* زر دائري عام متجاوب الحجم */
+        .btn-circle {
+            width: clamp(42px, 9vw, 48px);
+            height: clamp(42px, 9vw, 48px);
+            border-radius: 50%;
+            border: none;
+            cursor: pointer;
+            color: white;
+            font-size: clamp(16px, 4vw, 20px);
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .line-play-btn { background: var(--primary-color); }
+        .record-btn { background: #7f8c8d; } 
+        .record-btn.recording { background: var(--record-color); animation: pulse 1.5s infinite; }
+        .student-play-btn { background: var(--secondary-color); display: none; } 
+
+        /* زر تبديل التكرار */
+        .repeat-toggle {
+            background: var(--repeat-color);
+            color: white;
+            border: none;
+            width: clamp(42px, 9vw, 48px);
+            height: clamp(28px, 6vw, 32px);
+            border-radius: 10px;
+            cursor: pointer;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 900;
+            font-size: clamp(14px, 3.5vw, 16px);
+        }
+        
+        /* --- تنسيق الكلمات الفردية --- */
+        .word { 
+            display: inline-block; 
+            margin: 0 clamp(2px, 0.8vw, 6px); 
+            padding: 2px clamp(4px, 1vw, 12px); 
+            border-radius: 12px; 
+            transition: all 0.2s ease; 
+            position: relative;
+        }
+        
+        /* تأثير الكلمة النشطة (التي تقرأ حالياً) */
+        .word.active { 
+            background-color: rgba(255, 152, 0, 0.06) !important; 
+            color: var(--bright-red) !important; /* لون الخط أحمر مبهج */
+            transform: scale(1.08); 
+            font-weight: 700; 
+            border-bottom: none !important; 
+            text-shadow: none !important;
+            z-index: 3; 
+        }
+
+        /* --- تصميم يد الإشارة (الإيموجي) --- */
+        .pointer-hand {
+            position: fixed; 
+            font-size: clamp(32px, 8vw, 45px); 
+            line-height: 1;
+            pointer-events: none; 
+            z-index: 1000; 
+            opacity: 0; 
+            transition: opacity 0.2s ease, left 0.15s ease-out, top 0.15s ease-out;
+        }
+
+        @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.5; } 100% { opacity: 1; } }
+
+        /* --- شريط التحكم السفلي الثابت --- */
+        .controls {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 15px;
+            background: white;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            z-index: 100;
+            box-shadow: 0 -5px 25px rgba(0,0,0,0.1);
+        }
+
+        button.main-btn {
+            font-family: 'Cairo', sans-serif;
+            font-size: clamp(15px, 4vw, 18px);
+            font-weight: bold; 
+            padding: 10px clamp(15px, 5vw, 25px);
+            border: none;
+            border-radius: 50px;
+            color: white;
+            cursor: pointer;
+        }
+        .playBtn { background-color: var(--secondary-color); }
+        .pauseBtn { background-color: var(--accent-color); }
+    </style>
+</head>
+<body>
+
+<div class="side-decoration side-right">
+    <div><span class="deco-item">🎈</span></div>
+    <div><span class="deco-item">🧸</span></div>
+    <div><span class="deco-item">🏎️</span></div>
+    <div><span class="deco-item">🧱</span></div>
+</div>
+
+<div class="side-decoration side-left">
+    <div><span class="deco-item">🪁</span></div>
+    <div><span class="deco-item">🐎</span></div>
+    <div><span class="deco-item">🧸</span></div>
+    <div><span class="deco-item">🎈</span></div>
+</div>
+
+<div class="content-wrapper" id="main-content"></div>
+
+<div class="controls">
+    <button class="main-btn pauseBtn" onclick="pauseReading()">⏸ إيقاف</button>
+    <button class="main-btn playBtn" onclick="startReading()">▶ قراءة كاملة</button>
+</div>
+
+<audio id="audio"><source src="audio.mp3" type="audio/mpeg"></audio>
+
+<script>
+    // بيانات النص وتوقيت الكلمات (بالثواني)
+    const linesData = [
+        { text: "عَائِلَةُ لَيْلَى", start: 10.10, end: 14.7, isTitle: true },
+        { text: "خَلِيلٌ عُمْرُهُ سِتُّ سَنَواتٍ. أُخْتُهُ لَيْلَى، عُمْرُها ثَلاثُ سَنَواتٍ، أَمَّا عَلِيٌّ فَمَازالَ في عامِهِ الْأَوَّلِ.", start: 14.9, end: 44.0, isTitle: false },
+        { text: "ذاتَ لَيْلَةٍ، قَالَ خَلِيلٌ: يَا لَيْلَى، تَعَالَيْ نَلْعَبْ قَلِيلًا مَعَ عَلِيٍّ، لِيَتَوَقَّفَ عَنِ الْبُكَاءِ.", start: 44.9, end: 64.0, isTitle: false },
+        { text: "قَالَتْ لَيْلَى مُنْزَعِجَةً: هُوَ لَا يَعْرِفُ شَيْئًا إِلَّا الْبُكاءَ.", start: 64.9, end: 78.0, isTitle: false }
+    ];
+
+    // توقيت بداية كل كلمة على حدة
+    const wordTimings = [
+        10.20, 15.0, 17, 19.0, 20, 23, 25, 27, 29, 32, 34, 36, 38, 39, 40, 41, 
+        45, 46, 48, 49, 51, 51.5, 53, 55, 56, 57, 58, 60, 62, 63, 65, 66, 67, 68, 69, 70, 71, 73, 74
+    ];
+
+    const mainContent = document.getElementById("main-content");
+    const audio = document.getElementById("audio");
+    let wordCounter = 0;
+    let stopTime = 999;
+    let isSingleLineMode = false;
+    let currentRepeatCount = 1;
+    let maxRepeat = 1;
+    let currentLineStart = 0;
+    let interval;
+    let mediaRecorder;
+    let audioChunks = [];
+    let pointerHand; 
+    let currentActiveRecordBtn = null; 
+
+    function buildUI() {
+        mainContent.innerHTML = "";
+        
+        pointerHand = document.createElement("div");
+        pointerHand.className = "pointer-hand";
+        pointerHand.innerHTML = "👆"; 
+        mainContent.appendChild(pointerHand);
+        
+        linesData.forEach((line) => {
+            const container = document.createElement("div");
+            container.className = line.isTitle ? "title-container" : "line-box";
+            
+            const controlsDiv = document.createElement("div");
+            controlsDiv.className = "line-controls";
+            
+            const playBtn = document.createElement("button");
+            playBtn.className = "btn-circle line-play-btn";
+            playBtn.innerHTML = "🔊";
+            playBtn.onclick = () => {
+                if (mediaRecorder && mediaRecorder.state === "recording") {
+                    stopActiveRecording();
+                }
+                maxRepeat = parseInt(repeatBtn.dataset.repeat);
+                currentRepeatCount = 1;
+                currentLineStart = line.start;
+                playSingleLine(line.start, line.end);
+            };
+
+            const repeatBtn = document.createElement("button");
+            repeatBtn.className = "repeat-toggle";
+            repeatBtn.innerText = "1";
+            repeatBtn.dataset.repeat = "1";
+            repeatBtn.onclick = () => {
+                let val = repeatBtn.innerText === "1" ? "2" : "1";
+                repeatBtn.innerText = val;
+                repeatBtn.dataset.repeat = val;
+            };
+
+            const recordBtn = document.createElement("button");
+            recordBtn.className = "btn-circle record-btn";
+            recordBtn.innerHTML = "🎤";
+            
+            const studentPlayBtn = document.createElement("button");
+            studentPlayBtn.className = "btn-circle student-play-btn";
+            studentPlayBtn.innerHTML = "▶";
+
+            let studentAudioUrl; 
+
+            recordBtn.onclick = async () => {
+                if (!mediaRecorder || mediaRecorder.state === "inactive") {
+                    try {
+                        pauseReading();
+
+                        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                        mediaRecorder = new MediaRecorder(stream);
+                        audioChunks = [];
+                        currentActiveRecordBtn = recordBtn; 
+
+                        mediaRecorder.ondataavailable = e => audioChunks.push(e.data);
+                        mediaRecorder.onstop = () => {
+                            const audioBlob = new Blob(audioChunks, { type: 'audio/wav' });
+                            studentAudioUrl = URL.createObjectURL(audioBlob);
+                            studentPlayBtn.style.display = "flex"; 
+                        };
+                        mediaRecorder.start();
+                        recordBtn.classList.add("recording");
+                        recordBtn.innerHTML = "⏹"; 
+                    } catch (err) {
+                        alert("يرجى السماح بالوصول للميكروفون");
+                    }
+                } else {
+                    mediaRecorder.stop();
+                    recordBtn.classList.remove("recording");
+                    recordBtn.innerHTML = "🎤";
+                    currentActiveRecordBtn = null;
+                }
+            };
+
+            studentPlayBtn.onclick = () => {
+                if (studentAudioUrl) {
+                    pauseReading();
+                    if (mediaRecorder && mediaRecorder.state === "recording") {
+                        stopActiveRecording();
+                    }
+                    const playAudio = new Audio(studentAudioUrl);
+                    playAudio.play();
+                }
+            };
+
+            const textDiv = document.createElement("div");
+            textDiv.className = "text-container";
+
+            if (line.isTitle) {
+                const span = document.createElement("span");
+                span.innerText = line.text;
+                span.className = "word title-word";
+                span.id = "w" + wordCounter++;
+                textDiv.appendChild(span);
+            } else {
+                const words = line.text.split(/\s+/).filter(w => w.trim().length > 0);
+                words.forEach(word => {
+                    const wordSpan = document.createElement("span");
+                    wordSpan.className = "word";
+                    wordSpan.id = "w" + wordCounter++;
+                    wordSpan.innerText = word;
+                    textDiv.appendChild(wordSpan);
+                });
+            }
+
+            controlsDiv.appendChild(playBtn);
+            controlsDiv.appendChild(repeatBtn);
+            controlsDiv.appendChild(recordBtn);
+            controlsDiv.appendChild(studentPlayBtn);
+            container.appendChild(controlsDiv); 
+            container.appendChild(textDiv);     
+            mainContent.appendChild(container);
+        });
+    }
+
+    function stopActiveRecording() {
+        if (mediaRecorder && mediaRecorder.state === "recording") {
+            mediaRecorder.stop();
+            if (currentActiveRecordBtn) {
+                currentActiveRecordBtn.classList.remove("recording");
+                currentActiveRecordBtn.innerHTML = "🎤";
+            }
+            currentActiveRecordBtn = null;
+        }
+    }
+
+    function movePointerToWord(wordElement) {
+        if (!wordElement || !pointerHand) return;
+        
+        const rect = wordElement.getBoundingClientRect();
+        const centerX = rect.left + (rect.width / 2);
+        
+        pointerHand.style.left = `${centerX - (pointerHand.offsetWidth / 2 || 20)}px`;
+        pointerHand.style.top = `${rect.bottom + window.scrollY + 5}px`;
+    }
+
+    function updateUI() {
+        const currentTime = audio.currentTime;
+
+        if (isSingleLineMode && (currentTime >= stopTime || audio.ended)) {
+            if (currentRepeatCount < maxRepeat) {
+                currentRepeatCount++;
+                audio.pause(); audio.currentTime = currentLineStart; audio.play();
+            } else {
+                audio.pause(); clearInterval(interval);
+                if (pointerHand) pointerHand.style.opacity = "0";
+                document.querySelectorAll(".word").forEach(w => w.classList.remove("active"));
+            }
+            return;
+        }
+
+        const allWords = document.querySelectorAll(".word");
+        let activeIndex = -1;
+
+        for (let i = 0; i < wordTimings.length; i++) {
+            if (currentTime >= wordTimings[i]) {
+                if (isSingleLineMode && wordTimings[i] < currentLineStart - 0.2) continue;
+                activeIndex = i;
+            } else { break; }
+        }
+        
+        allWords.forEach((w, index) => {
+            if (index === activeIndex) {
+                w.classList.add("active");
+                if (pointerHand) {
+                    pointerHand.style.opacity = "1";
+                    movePointerToWord(w);
+                }
+            } else {
+                w.classList.remove("active");
+            }
+        });
+        
+        if (activeIndex === -1 && pointerHand) {
+            pointerHand.style.opacity = "0";
+        }
+    }
+
+    function startReading() {
+        if (mediaRecorder && mediaRecorder.state === "recording") {
+            stopActiveRecording();
+        }
+        isSingleLineMode = false;
+        audio.play().catch(e => console.log("الصوت غير موجود"));
+        if (pointerHand) pointerHand.style.opacity = "1";
+        clearInterval(interval);
+        interval = setInterval(updateUI, 50);
+    }
+
+    function playSingleLine(start, end) {
+        isSingleLineMode = true;
+        stopTime = end;
+        audio.currentTime = start;
+        audio.play().catch(e => console.log("الصوت غير موجود"));
+        if (pointerHand) pointerHand.style.opacity = "1";
+        clearInterval(interval);
+        interval = setInterval(updateUI, 50);
+    }
+
+    function pauseReading() { 
+        audio.pause(); 
+        if (pointerHand) pointerHand.style.opacity = "0";
+        clearInterval(interval); 
+    }
+
+    window.onload = buildUI;
+    
+    window.onresize = () => {
+        const activeWord = document.querySelector(".word.active");
+        if (activeWord) movePointerToWord(activeWord);
+    };
+</script>
+</body>
+</html>
